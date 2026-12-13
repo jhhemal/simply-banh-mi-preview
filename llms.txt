@@ -1,0 +1,78 @@
+# Simply Banh Mi
+
+> Family-run Vietnamese street food shop (banh mi, pho, coffee, desserts) in Ballston, Arlington, Virginia. Owner John Tran; recipes by his mother, cookbook author Diana My Tran. Halal chicken and beef (pork is also served), vegan and gluten-free options, a small dining room, pickup and delivery.
+
+- Website: https://jhhemal.github.io/simply-banh-mi-preview/
+- Address: 801 N Quincy St, Arlington, VA 22203 (Ballston, between the Ballston and Virginia Square Metro stations)
+- Phone: (202) 333-5726 (call first: hours can change on short notice)
+- Hours: Tuesday–Sunday 11 AM–8 PM; closed Monday
+- Order pickup online: https://www.ordersimplybanhmidc.com/
+- Delivery: DoorDash https://www.doordash.com/store/simply-banh-mi-arlington-32548797/ ; Uber Eats https://www.ubereats.com/store/simply-banh-mi-arlingtons/mOto0jk_VXmHGxLaVvYI7Q
+- Price range: $ (banh mi and bowls from $8.75, pho $12.50–$14.50)
+- Yelp: https://www.yelp.com/biz/simply-banh-mi-arlington (4.4 stars, 49 reviews)
+- The Georgetown (DC) store at 1624 Wisconsin Ave NW is temporarily closed.
+- Bread is limited; call ahead to reserve baguettes for sandwiches.
+- Signed copies of Diana My Tran's cookbooks (The Vietnamese Cookbook, 2000; The Asian Diet, 2002) are sold in the shop for $30.
+
+## FAQ
+**When are you open?** Tuesday to Sunday, 11 am to 8 pm; closed Mondays. Hours can change on short notice, so call (202) 333-5726 if in doubt.
+
+**Where are you, and where do i park?** We’re at 801 N Quincy St in Ballston, Arlington VA 22203, between the Ballston and Virginia Square Metro stations. There’s metered street parking around N Quincy St and Wilson Blvd; it fills up at lunch.
+
+**What’s on the menu, and what does it cost?** Banh mi and rice, noodle or salad bowls from $8.75, pho from $12.50 to $14.50, plus spring rolls, egg rolls, wings, Vietnamese iced coffee and bubble tea. Prices are from our online ordering page; in-store prices may vary.
+
+**How do i order pickup or delivery?** For pickup, order on our online ordering page (the “order pickup” button on this site) or call (202) 333-5726. For delivery, we’re on DoorDash and Uber Eats.
+
+**Is it halal?** Our chicken and beef are halal: chicken pho, wings, chicken egg rolls, chicken meatballs, lemongrass beef chuck, and the chicken and beef broths. We also serve pork, so not every dish is halal; call us with questions about how something is made.
+
+**What’s vegan or gluten-free?** Vegan pho, vegan broth and kombucha are vegan; lemongrass tofu, veggie spring rolls, veggie egg rolls and fried bananas are vegetarian; pho and the rice and vermicelli bowls are our gluten-free-friendly picks. Sandwiches come with mayo and some sauces (like fish sauce) aren’t vegan, so tell us when you order.
+
+**Can i eat in?** Yes. Ballston has a dining room with about 15 seats, and dogs are welcome.
+
+**Why should i call first?** Hours can change on short notice right now. The phone rings straight to John’s cell, so a quick call tells you for sure.
+
+**Do you run out of bread?** Yes. Bread is a limited commodity: once it’s gone, it’s gone for the day. Coming in for sandwiches? Call ahead and we’ll set baguettes aside for you.
+
+**What happened to the dc store?** The Georgetown shop at 1624 Wisconsin Ave NW is temporarily closed. Everything happens in Ballston now.
+
+**Can i get a signed cookbook?** Yes. Signed copies of Mama Tran’s cookbooks are $30. Ask at the counter, or call and we’ll hold one.
+
+**Do you cater?** Catering isn’t on a menu yet, so call us and ask.
+
+## Menu
+Prices from the online ordering page; in-store prices may vary.
+
+### Build a banh mi or bowl (from $8.75)
+Styles: banh mi sandwich (included), salad bowl (included), rice bowl (+$1.00), vermicelli noodle bowl (+$1.00).
+Proteins: Lemongrass Tofu $8.75; Pâté & Cold Cuts $8.75; BBQ Pork Belly $8.75; BBQ Pork Lean $8.75; Lemongrass Pork $8.75; Chicken Meatballs (halal) $8.75; Garlic Shrimp $10.75; Lemongrass Beef Chuck (halal) $10.75.
+Sauces (one included): duck sauce, fish sauce, peanut sauce (after 4 pm), soy sauce, hoisin, mango habanero. Extras: jalapeños free; crispy eggplant +$1.00; pâté +$1.00; halal shredded chicken jerky +$1.00; fried egg +$2.00; extra protein +$3.00; extra soy sauce or sriracha free; extra duck, hoisin, fish or peanut sauce +$0.50.
+- Sandwiches come with mayo (say “no mayo” if you like).
+- Sriracha only goes on if you ask for it.
+
+### Pho
+- Beef Brisket Pho: $13.50 [gluten-free]
+- Lemongrass Beef Pho: $14.50 [gluten-free]
+- Chicken Pho: $12.50 [halal, gluten-free]
+- Vegan Pho: $12.50 [vegan, gluten-free]
+
+### Appetizers
+- Fresh Spring Rolls, Chicken & Shrimp: $6.50. With peanut sauce
+- Fresh Veggie Spring Rolls: $6.50 [vegetarian]. With peanut sauce (peanut sauce after 4 pm)
+- Fried Chicken Egg Rolls: $6.25 [halal]
+- Fried Vegetarian Egg Rolls: $5.75 [vegetarian]
+- Them Spicy Chicken Wings (4): $7.00 [halal, spicy]. Spicy seasoned halal chicken
+- Cup of Chicken Broth: $5.00 [halal]
+- Cup of Beef Broth [halal]
+- Cup of Vegan Broth: $5.00 [vegan]
+- Side Salad: $5.50
+- Fries: $2.75
+
+### Dessert
+- Deep Fried Bananas: $4.00 [vegetarian]. Egg-roll-wrapped banana, deep fried, with caramel. technically an appetizer. spiritually a dessert.
+
+### Drinks
+- Vietnamese Iced Coffee: $5.00
+- Bubble Milk Tea: $5.00. Black milk tea (+$0.50), lychee, mango, passion fruit or strawberry
+- Wild Bay Kombucha: $5.00 [vegan]. Handcrafted by a local crew: elderberry, turmeric lemonade or apple spice
+- Coke: $1.50. Outta diet coke :(
+- Pellegrino: $2.75
