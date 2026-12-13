@@ -155,10 +155,11 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 768px) { .hero { padding: 8px var(--gutter) 0; } .hero-photo { height: 360px; } .hero-copy { padding-inline: 0; } }
 @media (min-width: 1024px) {
 .hero { max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-top: 24px; }
-.hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
-.hero-photo { order: 2; height: 540px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.hero-photo { order: 2; height: 560px; }
 .hero-copy { padding: 0; }
-.hero-h { font-size: clamp(44px, 3.9vw, 58px); }
+.hero-h { font-size: clamp(52px, 5vw, 72px); }
+.hl { text-wrap: balance; }
 .lede { max-width: 42ch; }
 .hero-ctas .btn { flex: 0 0 auto; }
 }
@@ -196,7 +197,7 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) { a.row-link:hover b { color: var(--green-ink); } }
 .halal-yall { margin-top: 16px; }
 .halal-yall .tag { vertical-align: 1px; }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
 .legend li { display: inline-flex; align-items: center; gap: 6px; }
 .price-note { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
@@ -225,8 +226,6 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 .styles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 12px; }
 .style-img { position: relative; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; background: #fff; margin-bottom: 8px; }
 .style-img img { width: 100%; height: 100%; object-fit: cover; }
-.style-art { display: grid; place-items: center; background: #fff; }
-.style-leaf { width: 44%; height: 44%; color: var(--green); }
 .style-name { display: block; font-size: 16px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; }
 .style .mi-viet { display: block; }
 .style-up { display: inline-block; margin-top: 2px; margin-right: 6px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -272,8 +271,9 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 .menu-body { margin-top: 0; }
 }
 .visit-grid { display: grid; gap: 32px; }
-.address { margin-top: 16px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
-.address a { color: var(--ink); text-decoration-color: var(--line); }
+.address { margin-top: 16px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+.address a { color: var(--ink); text-decoration-line: underline; text-decoration-color: var(--line); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.address span { display: block; width: fit-content; }
 .address a:hover { text-decoration-color: var(--green); }
 .visit-sub { margin-top: 6px; color: var(--ink-2); max-width: 46ch; }
 .hours { width: 100%; max-width: 26rem; margin-top: 16px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -317,8 +317,7 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 .team { display: grid; gap: 24px; margin-top: 48px; }
 .person { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: start; }
 .avatar { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--mist); }
-.avatar-art { display: grid; place-items: center; background: var(--green-tint); }
-.avatar-art svg { width: 64%; height: 64%; color: var(--green); }
+.avatar-init { display: grid; place-items: center; background: var(--green-tint); color: var(--green-ink); font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
 .person-h { display: inline; font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
 .person-role { font-size: 14px; color: var(--ink-2); }
 .person-bio { margin-top: 6px; }
@@ -326,7 +325,10 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 .story-grid { grid-template-columns: 1.4fr 1fr; gap: 56px; }
 .team { grid-template-columns: repeat(3, 1fr); }
 }
-.books-grid { display: grid; gap: 32px; }
+.books-grid { display: grid; gap: 24px; grid-template-areas: "head" "covers" "body"; }
+.books-head { grid-area: head; display: grid; gap: 14px; }
+.covers { grid-area: covers; }
+.books-copy { grid-area: body; }
 .books-copy { display: grid; gap: 14px; justify-items: start; }
 .covers { display: flex; justify-content: center; align-items: flex-end; gap: 20px; }
 .cover { width: 44%; max-width: 200px; }
@@ -335,19 +337,24 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 .price-rows { width: 100%; max-width: 30rem; border-top: 1px solid var(--line); }
 .price-rows li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 12px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
 .price-rows b { font-size: 18px; font-variant-numeric: tabular-nums; }
-@media (min-width: 1024px) { .books-grid { grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; } .cover { max-width: 240px; } }
+@media (min-width: 1024px) { .books-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "covers head" "covers body"; gap: 20px 56px; align-items: start; } .books-head { align-self: end; } .covers { align-self: center; } .cover { max-width: 240px; } }
 .rating { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
 .rating a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); }
 .stars { display: inline-flex; gap: 2px; }
 .star { width: 18px; height: 18px; }
 .star use { fill: currentColor; } .star .s-off { color: var(--line); } .star .s-on { color: var(--ink); }
 .cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 20px var(--gutter) 8px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; }
-.card { flex: 0 0 82%; max-width: 24rem; scroll-snap-align: start; }
+.card { position: relative; flex: 0 0 82%; max-width: 24rem; scroll-snap-align: start; }
 .card figure { height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
 .q-glyph { width: 32px; height: 32px; color: var(--green); }
 .card blockquote p { font-size: 17px; }
 .card figcaption { margin-top: auto; font-size: 14px; color: var(--ink-2); }
 .card figcaption a { display: inline-block; padding-block: 12px; margin-block: -12px; font-weight: 600; }
+.rating-card { height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding: 24px; border-radius: var(--r-md); background: var(--green-tint); }
+.rc-num { font-size: 56px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+.rating-card .stars .star { width: 22px; height: 22px; }
+.rc-sub { color: var(--ink-2); }
+.rating-card .btn { margin-top: 8px; background: #fff; }
 @media (min-width: 1024px) { .cards { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; } .card { max-width: none; } }
 .press-h { margin-top: 40px; }
 .press { margin-top: 12px; border-top: 1px solid var(--line); max-width: 760px; }
@@ -402,8 +409,12 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 .footer-sign, .footer-dim { color: var(--ink-on-dark-2); }
 .footer-h { margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--ink-on-dark-2); }
 .footer-grid p a, .footer-links a { display: inline-block; padding-block: 10px; }
-.footer-links { display: flex; flex-wrap: wrap; column-gap: 20px; }
-.footer-end { display: grid; gap: 8px; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.footer-links { display: grid; gap: 0; justify-items: start; }
+.footer-links a { padding-block: 8px; }
+.footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: 40px; padding-top: 24px; position: relative; }
+.footer-end::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: rgba(255, 255, 255, .16); }
+.footer-end .powered { flex: 1 1 22rem; text-align: left; }
+.footer-end .credit { flex: 0 0 auto; margin-left: auto; text-align: right; }
 .powered { max-width: 52ch; color: var(--ink-on-dark-2); font-size: 14px; }
 .credit { font-size: 14px; }
 .credit a { display: inline-block; padding-block: 12px; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); }
@@ -430,6 +441,20 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 .nf { display: grid; gap: 16px; justify-items: start; padding-block: 56px 96px; }
 .nf-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .page-404 { padding-bottom: 0; }
+@media (min-width: 1024px) {
+.order { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+.order-head { grid-column: 1 / 6; position: sticky; top: 96px; }
+.order .rows { grid-column: 6 / 13; margin-top: 8px; max-width: none; }
+.press-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start; margin-top: 64px; }
+.press-h { grid-column: 1 / 5; margin-top: 12px; }
+.press { grid-column: 5 / 13; margin-top: 0; max-width: none; }
+.dumpster-inner { position: relative; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; align-items: center; }
+.dump-pair { display: contents; }
+.dump-h, .dump-lead, .oldsite, .punch { grid-column: 1; }
+.dumpster .mascot { grid-column: 2; grid-row: 1 / span 4; width: 280px; justify-self: center; }
+.oldsite[open] .phone-frame { position: absolute; top: 50%; right: calc(var(--gutter) + 40px); width: 280px; margin: 0; transform: translateY(-50%); }
+.dumpster-inner:has(.oldsite[open]) .mascot { visibility: hidden; }
+}
 .visit-grid > *, .hero-grid > *, .footer-grid > *, .row-txt { min-width: 0; }
 .address, .h2 { overflow-wrap: anywhere; }
 @media print {
@@ -470,7 +495,8 @@ body { padding: 0; }
   <div class="hero-grid">
     <figure class="hero-photo">
       <picture>
-        <source media="(max-width: 1023px)" srcset="/simply-banh-mi-preview/assets/img/real-pho-hero-wide-480.webp 480w, /simply-banh-mi-preview/assets/img/real-pho-hero-wide-800.webp 800w" sizes="calc(100vw - 24px)" width="800" height="520">
+        <source media="(max-width: 599px)" srcset="/simply-banh-mi-preview/assets/img/real-pho-hero-wide-480.webp 480w, /simply-banh-mi-preview/assets/img/real-pho-hero-wide-640.webp 640w" sizes="calc(100vw - 24px)" width="640" height="416">
+        <source media="(max-width: 1023px)" srcset="/simply-banh-mi-preview/assets/img/real-pho-hero-wide-480.webp 480w, /simply-banh-mi-preview/assets/img/real-pho-hero-wide-800.webp 800w" sizes="calc(100vw - 64px)" width="800" height="520">
         <img src="/simply-banh-mi-preview/assets/img/real-pho-hero-800.webp" srcset="/simply-banh-mi-preview/assets/img/real-pho-hero-480.webp 480w, /simply-banh-mi-preview/assets/img/real-pho-hero-800.webp 800w" sizes="50vw" width="800" height="776" alt="a bowl of Simply Banh Mi’s beef pho with scallions and cilantro, next to bean sprouts, lime and jalapeño" fetchpriority="high" decoding="async">
       </picture>
       <p class="status status-float" data-status><i class="dot" aria-hidden="true"></i><b class="status-main">open tue–sun</b> <span class="status-sub">11 am – 8 pm</span></p>
@@ -500,8 +526,10 @@ body { padding: 0; }
   </div>
 </section>
 <section class="section wrap order" id="order" aria-labelledby="order-h">
-  <h2 id="order-h" class="h2">get your hands on one.</h2>
-  <p class="sub">801 n quincy st, arlington. open tue to sun, 11 am to 8 pm.</p>
+  <div class="order-head">
+    <h2 id="order-h" class="h2">get your hands on one.</h2>
+    <p class="sub">801 n quincy st, arlington. open tue to sun, 11 am to 8 pm.</p>
+  </div>
   <ul class="rows">
     <li class="row row-primary"><a class="row-link" href="https://www.ordersimplybanhmidc.com/" target="_blank" rel="noopener"><span class="row-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-bag"/></svg></span><span class="row-txt"><b>order for pickup</b><small>order online, skip the app fees</small></span><svg class="chev" aria-hidden="true" focusable="false"><use href="#ic-chev"/></svg></a><button type="button" class="pn" data-note="order" aria-expanded="false" aria-label="pitch note 1: Online ordering link"><span aria-hidden="true">1</span></button></li>
     <li class="row"><a class="row-link" href="tel:+12023335726"><span class="row-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-phone"/></svg></span><span class="row-txt"><b>call ahead for sandwiches</b><small>bread is limited. call (202) 333-5726 and we’ll set baguettes aside</small></span><svg class="chev" aria-hidden="true" focusable="false"><use href="#ic-chev"/></svg></a></li>
@@ -512,10 +540,9 @@ body { padding: 0; }
 <section class="section menu" id="menu" aria-labelledby="menu-h">
   <div class="wrap">
     <h2 id="menu-h" class="h2">our menu</h2>
-    <p class="sub">banh mi · pho · coffee · desserts</p>
     <p class="halal-yall">we do halal, y’all: halal chicken &amp; beef are marked <span class="tag tag-g">halal</span><button type="button" class="pn" data-note="halal" aria-expanded="false" aria-label="pitch note 4: Halal scope"><span aria-hidden="true">4</span></button></p>
     <ul class="legend" aria-label="Dietary key">
-      <li><span class="tag tag-g">halal</span></li><li><span class="tag tag-g">vegan</span></li><li><span class="tag tag-g" title="gluten-free"><span aria-hidden="true">gf</span><span class="vh">gluten-free</span></span> gluten-free<button type="button" class="pn" data-note="diet" aria-expanded="false" aria-label="pitch note 6: Vegan / gluten-free badges"><span aria-hidden="true">6</span></button></li><li><span class="tag tag-n">vegetarian</span></li><li><span class="tag tag-s">spicy</span></li>
+      <li><span class="tag tag-g">halal</span></li><li><span class="tag tag-g">vegan</span></li><li><span class="tag tag-g">gluten-free</span><button type="button" class="pn" data-note="diet" aria-expanded="false" aria-label="pitch note 6: Vegan / gluten-free badges"><span aria-hidden="true">6</span></button></li><li><span class="tag tag-n">vegetarian</span></li><li><span class="tag tag-s">spicy</span></li>
     </ul>
     <p class="price-note">prices from our online ordering page; in-store prices may vary.<button type="button" class="pn" data-note="prices" aria-expanded="false" aria-label="pitch note 2: Prices"><span aria-hidden="true">2</span></button></p>
     <div class="menu-grid">
@@ -534,17 +561,17 @@ body { padding: 0; }
           <h4 class="step-h"><span class="step-n" aria-hidden="true">1</span><span class="vh">step 1: </span>pick a style</h4>
           <ul class="styles">
         <li class="style"><figure class="style-img"><img src="/simply-banh-mi-preview/assets/img/banhmi-hero-240.webp" srcset="/simply-banh-mi-preview/assets/img/banhmi-hero-240.webp 240w, /simply-banh-mi-preview/assets/img/banhmi-hero-320.webp 320w, /simply-banh-mi-preview/assets/img/banhmi-hero-800.webp 800w, /simply-banh-mi-preview/assets/img/banhmi-hero-1600.webp 1600w" sizes="(min-width: 1024px) 160px, (min-width: 768px) 22vw, 42vw" width="1600" height="2000" alt="a banh mi with pickled carrot and daikon, cilantro and cold cuts" style="object-position:50% 62%" loading="lazy" decoding="async"><span class="standin">stand-in photo<button type="button" class="pn" data-note="photo" aria-expanded="false" aria-label="pitch note 5: Stand-in photo"><span aria-hidden="true">5</span></button></span></figure>
-          <b class="style-name">banh mi sandwich</b><span class="mi-viet" lang="vi">bánh mì</span>
+          <b class="style-name">bánh mì sandwich</b><span class="mi-viet" lang="vi">bánh mì</span>
           <span class="style-up">included</span></li>
-        <li class="style"><figure class="style-img style-art"><svg class="style-leaf" aria-hidden="true" focusable="false"><use href="#ic-leaf"/></svg></figure>
+        <li class="style"><figure class="style-img"><img src="/simply-banh-mi-preview/assets/img/salad-bowl-240.webp" srcset="/simply-banh-mi-preview/assets/img/salad-bowl-240.webp 240w, /simply-banh-mi-preview/assets/img/salad-bowl-320.webp 320w, /simply-banh-mi-preview/assets/img/salad-bowl-800.webp 800w, /simply-banh-mi-preview/assets/img/salad-bowl-1600.webp 1600w" sizes="(min-width: 1024px) 160px, (min-width: 768px) 22vw, 42vw" width="1600" height="900" alt="salad bowl with greens, herbs, chili and peanuts" loading="lazy" decoding="async"><span class="standin">stand-in photo<button type="button" class="pn" data-note="photo" aria-expanded="false" aria-label="pitch note 5: Stand-in photo"><span aria-hidden="true">5</span></button></span></figure>
           <b class="style-name">salad bowl</b><span class="mi-viet" lang="vi">gỏi</span>
           <span class="style-up">included</span></li>
         <li class="style"><figure class="style-img"><img src="/simply-banh-mi-preview/assets/img/rice-bowl-240.webp" srcset="/simply-banh-mi-preview/assets/img/rice-bowl-240.webp 240w, /simply-banh-mi-preview/assets/img/rice-bowl-320.webp 320w, /simply-banh-mi-preview/assets/img/rice-bowl-800.webp 800w, /simply-banh-mi-preview/assets/img/rice-bowl-1600.webp 1600w" sizes="(min-width: 1024px) 160px, (min-width: 768px) 22vw, 42vw" width="1600" height="900" alt="a rice plate with grilled chicken and a fried egg" loading="lazy" decoding="async"><span class="standin">stand-in photo<button type="button" class="pn" data-note="photo" aria-expanded="false" aria-label="pitch note 5: Stand-in photo"><span aria-hidden="true">5</span></button></span></figure>
           <b class="style-name">rice bowl</b><span class="mi-viet" lang="vi">cơm</span>
-          <span class="style-up">+$1.00</span><span class="tags"><span class="tag tag-g" title="gluten-free"><span aria-hidden="true">gf</span><span class="vh">gluten-free</span></span></span></li>
+          <span class="style-up">+$1.00</span><span class="tags"><span class="tag tag-g">gluten-free</span></span></li>
         <li class="style"><figure class="style-img"><img src="/simply-banh-mi-preview/assets/img/vermicelli-bowl-240.webp" srcset="/simply-banh-mi-preview/assets/img/vermicelli-bowl-240.webp 240w, /simply-banh-mi-preview/assets/img/vermicelli-bowl-320.webp 320w, /simply-banh-mi-preview/assets/img/vermicelli-bowl-800.webp 800w, /simply-banh-mi-preview/assets/img/vermicelli-bowl-1600.webp 1600w" sizes="(min-width: 1024px) 160px, (min-width: 768px) 22vw, 42vw" width="1600" height="900" alt="vermicelli noodles with grilled pork and dipping sauce" loading="lazy" decoding="async"><span class="standin">stand-in photo<button type="button" class="pn" data-note="photo" aria-expanded="false" aria-label="pitch note 5: Stand-in photo"><span aria-hidden="true">5</span></button></span></figure>
           <b class="style-name">vermicelli noodle bowl</b><span class="mi-viet" lang="vi">bún</span>
-          <span class="style-up">+$1.00</span><span class="tags"><span class="tag tag-g" title="gluten-free"><span aria-hidden="true">gf</span><span class="vh">gluten-free</span></span></span></li>
+          <span class="style-up">+$1.00</span><span class="tags"><span class="tag tag-g">gluten-free</span></span></li>
           </ul>
         </li>
         <li class="step">
@@ -589,10 +616,10 @@ body { padding: 0; }
   <figure class="mcat-img"><img src="/simply-banh-mi-preview/assets/img/real-pho-800.webp" srcset="/simply-banh-mi-preview/assets/img/real-pho-800.webp 800w" sizes="(min-width: 1024px) 760px, calc(100vw - 40px)" width="800" height="600" alt="a bowl of beef pho with herbs, bean sprouts, lime and jalapeño, from Simply Banh Mi" loading="lazy" decoding="async"></figure>
   <p class="mcat-note">rice noodle soup, simmered the way mom makes it. sriracha only goes on if you ask.</p>
   <ul class="mlist">
-      <li class="mi"><div class="mi-main"><b class="mi-name">beef brisket pho</b><span class="mi-viet" lang="vi">phở chín</span><span class="tags"><span class="tag tag-g" title="gluten-free"><span aria-hidden="true">gf</span><span class="vh">gluten-free</span></span></span></div><span class="mi-price">$13.50</span></li>
-      <li class="mi"><div class="mi-main"><b class="mi-name">lemongrass beef pho</b><span class="mi-viet" lang="vi">phở bò sả</span><span class="tags"><span class="tag tag-g" title="gluten-free"><span aria-hidden="true">gf</span><span class="vh">gluten-free</span></span></span></div><span class="mi-price">$14.50</span></li>
-      <li class="mi"><div class="mi-main"><b class="mi-name">chicken pho</b><span class="mi-viet" lang="vi">phở gà</span><span class="tags"><span class="tag tag-g">halal</span><span class="tag tag-g" title="gluten-free"><span aria-hidden="true">gf</span><span class="vh">gluten-free</span></span></span></div><span class="mi-price">$12.50</span></li>
-      <li class="mi"><div class="mi-main"><b class="mi-name">vegan pho</b><span class="mi-viet" lang="vi">phở chay</span><span class="tags"><span class="tag tag-g">vegan</span><span class="tag tag-g" title="gluten-free"><span aria-hidden="true">gf</span><span class="vh">gluten-free</span></span></span></div><span class="mi-price">$12.50</span></li>
+      <li class="mi"><div class="mi-main"><b class="mi-name">beef brisket phở</b><span class="mi-viet" lang="vi">phở chín</span><span class="tags"><span class="tag tag-g">gluten-free</span></span></div><span class="mi-price">$13.50</span></li>
+      <li class="mi"><div class="mi-main"><b class="mi-name">lemongrass beef phở</b><span class="mi-viet" lang="vi">phở bò sả</span><span class="tags"><span class="tag tag-g">gluten-free</span></span></div><span class="mi-price">$14.50</span></li>
+      <li class="mi"><div class="mi-main"><b class="mi-name">chicken phở</b><span class="mi-viet" lang="vi">phở gà</span><span class="tags"><span class="tag tag-g">halal</span><span class="tag tag-g">gluten-free</span></span></div><span class="mi-price">$12.50</span></li>
+      <li class="mi"><div class="mi-main"><b class="mi-name">vegan phở</b><span class="mi-viet" lang="vi">phở chay</span><span class="tags"><span class="tag tag-g">vegan</span><span class="tag tag-g">gluten-free</span></span></div><span class="mi-price">$12.50</span></li>
   </ul>
 </section>
 <section class="mcat" id="small" aria-labelledby="small-h">
@@ -628,7 +655,7 @@ body { padding: 0; }
       <li class="mi"><div class="mi-main"><b class="mi-name">pellegrino</b></div><span class="mi-price">$2.75</span></li>
   </ul>
 </section>
-        <p class="specials"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-chat"/></svg>mama tran sometimes drops a special or a limited-time banh mi. ask at the counter.</p>
+        <p class="specials"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-chat"/></svg>mama tran sometimes drops a special or a limited-time bánh mì. ask at the counter.</p>
       </div>
     </div>
   </div>
@@ -637,7 +664,7 @@ body { padding: 0; }
   <div class="wrap visit-grid">
     <div class="visit-info">
       <h2 id="visit-h" class="h2">come say hi.</h2>
-      <p class="address"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Simply+Banh+Mi%2C+801+N+Quincy+St%2C+Arlington%2C+VA+22203" target="_blank" rel="noopener">801 n quincy st, arlington, va 22203</a></p>
+      <p class="address"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Simply+Banh+Mi%2C+801+N+Quincy+St%2C+Arlington%2C+VA+22203" target="_blank" rel="noopener"><span>801 n quincy st</span><span>arlington, va 22203</span></a></p>
       <p class="visit-sub">ballston, between the ballston and virginia square metro stops. a dining room again, and parking that beats georgetown.<button type="button" class="pn" data-note="parking" aria-expanded="false" aria-label="pitch note 12: Parking"><span aria-hidden="true">12</span></button></p>
       <p class="status status-inline" data-status><i class="dot" aria-hidden="true"></i><b class="status-main">open tue–sun</b> <span class="status-sub">11 am – 8 pm</span></p>
       <table class="hours">
@@ -700,17 +727,21 @@ body { padding: 0; }
       <div><h3 class="person-h">john tran</h3><p class="person-role">owner, sandwich slinger</p><p class="person-bio">father of two, dedicated husband, friendliest guy you’ll ever meet. ask him about obscure 80s pop culture and get ready for a wild ride full of dad humor and bad puns.</p></div>
     </li>
     <li class="person">
-      <span class="avatar avatar-art" aria-hidden="true"><svg><use href="#logo-mono"/></svg></span>
+      <span class="avatar avatar-init" aria-hidden="true">mt</span>
       <div><h3 class="person-h">mama tran</h3><p class="person-role">the recipes (Diana My Tran)</p><p class="person-bio">wrote two cookbooks and dreams up the occasional special. the recipes on this menu are hers.</p></div>
     </li>
     <li class="person">
-      <span class="avatar avatar-art" aria-hidden="true"><svg><use href="#logo-mono"/></svg></span>
+      <span class="avatar avatar-init" aria-hidden="true">k</span>
       <div><h3 class="person-h">kenyon</h3><button type="button" class="pn" data-note="team" aria-expanded="false" aria-label="pitch note 11: Team"><span aria-hidden="true">11</span></button><p class="person-role">john’s fake son</p><p class="person-bio">a master music maker, avid dance moms fan, and all-around ray of sunshine. responsible for the weird lo-fi playlists, don’t blame us for those!</p></div>
     </li>
   </ul>
 </section>
 <section class="section band books" id="cookbooks" aria-labelledby="books-h">
   <div class="wrap books-grid">
+    <div class="books-head">
+      <h2 id="books-h" class="h2 h2-big">mama tran wrote two cookbooks.</h2>
+      <p class="lead">so we’re kinda delicious by proxy. thanks mom!</p>
+    </div>
     <div class="covers">
       <figure class="cover">
         <img src="/simply-banh-mi-preview/assets/img/cookbook-vietnamese.webp" width="418" height="475" alt="Cover of The Vietnamese Cookbook by Diana My Tran" loading="lazy" decoding="async">
@@ -722,8 +753,6 @@ body { padding: 0; }
       </figure>
     </div>
     <div class="books-copy">
-      <h2 id="books-h" class="h2 h2-big">mama tran wrote two cookbooks.</h2>
-      <p class="lead">so we’re kinda delicious by proxy. thanks mom!</p>
       <p>Diana My Tran wrote <cite>The Vietnamese Cookbook</cite> (2000) and <cite>The Asian Diet</cite> (2002), both from Capital Books.</p>
       <ul class="price-rows">
         <li><b>$30</b><span>signed copy</span></li>
@@ -765,8 +794,13 @@ body { padding: 0; }
       <blockquote><p>I like coming here when I want an authentic ambience</p></blockquote>
       <figcaption>Jim H., <a href="https://www.yelp.com/biz/simply-banh-mi-arlington?hrid=nWbGdpZ8hlMIUXOgLgd-Fw" target="_blank" rel="noopener">via Yelp</a></figcaption>
     </figure></li>
+    <li class="card card-rating"><div class="rating-card">
+      <p class="rc-num">4.4<span class="vh"> out of 5 stars</span></p><span class="stars" aria-hidden="true"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star" class="s-off"/><use href="#ic-star" class="s-on"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#ic-star" class="s-off"/><use href="#ic-star" class="s-on"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#ic-star" class="s-off"/><use href="#ic-star" class="s-on"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#ic-star" class="s-off"/><use href="#ic-star" class="s-on"/></svg><svg class="star" viewBox="0 0 24 24"><use href="#ic-star" class="s-off"/><use href="#ic-star" class="s-on" style="clip-path:inset(0 60% 0 0)"/></svg></span>
+      <p class="rc-sub">49 reviews on Yelp</p>
+      <a class="btn btn-secondary btn-sm" href="https://www.yelp.com/biz/simply-banh-mi-arlington" target="_blank" rel="noopener">read them on Yelp</a>
+    </div></li>
   </ul>
-  <div class="wrap">
+  <div class="wrap press-wrap">
     <h3 class="h3 press-h">in the press</h3>
     <ul class="press">
       <li><a href="https://www.arlnow.com/2025/09/18/simply-banh-mi-flourishes-in-ballston-after-unexpected-relocation/" target="_blank" rel="noopener"><span class="press-txt"><b>ARLnow</b><span class="press-title">‘Simply Banh Mi’ flourishes in Ballston after unexpected relocation</span><small>Sept 2025</small></span><svg class="chev" aria-hidden="true" focusable="false"><use href="#ic-chev"/></svg></a></li>
@@ -778,8 +812,8 @@ body { padding: 0; }
 </section>
 <section class="dumpster" id="dumpster" aria-labelledby="dumpster-h">
   <div class="wrap dumpster-inner">
-    <h2 id="dumpster-h" class="h2 h2-big">if you’ve happened across this dumpster fire of a webpage…</h2>
-    <p class="lead">…then you’re probably interested in ordering food, not web development services. fortunately we got that food for ya. the terrible web design, though? we fed it to the dumpster.</p>
+    <h2 id="dumpster-h" class="h2 h2-big dump-h">if you’ve happened across this dumpster fire of a webpage…</h2>
+    <p class="lead dump-lead">…then you’re probably interested in ordering food, not web development services. fortunately we got that food for ya. the terrible web design, though? we fed it to the dumpster.</p>
     <div class="dump-pair">
       <details class="oldsite">
         <summary class="btn btn-outline-light"><span class="os-closed">see the old website</span><span class="os-open">hide the old website</span></summary>
@@ -788,7 +822,7 @@ body { padding: 0; }
         </div>
         <p class="muted-dark">we kept one screenshot. for science.</p>
       </details>
-      <svg class="mascot" role="img" aria-label="a small, cheerful dumpster on fire, holding a banh mi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g class="sbm-flame"><path style="fill:var(--chili,#C2331D)" d="M40 74C26 71 35 59 37 53C38 47 46 38 48 37C51 36 50 50 52 48C54 46 57 23 61 22C64 21 70 44 73 41C76 39 77 8 80 7C83 7 87 36 90 38C93 40 96 20 99 21C102 23 103 45 106 47C108 49 114 32 117 33C119 34 122 47 123 53C123 60 134 70 120 73C107 77 54 78 40 74Z"/><path style="fill:var(--carrot,#F08A3C)" d="M53 74C43 72 49 63 50 59C51 55 56 49 58 48C60 48 60 58 62 56C63 55 64 39 66 39C69 38 72 54 75 52C77 51 78 30 80 29C82 29 85 48 87 50C89 51 92 38 94 39C95 40 96 54 98 55C99 56 103 46 104 47C106 48 108 56 109 60C109 65 116 72 107 74C98 76 62 76 53 74Z"/><path style="fill:var(--crust,#E0A33A)" d="M65 74C59 73 63 68 63 66C64 63 67 60 68 60C69 59 69 65 70 64C70 63 71 55 72 54C74 54 76 63 77 62C78 61 79 49 80 49C81 49 83 59 84 60C85 61 87 54 88 54C89 55 89 63 90 63C91 64 93 58 94 59C95 59 96 64 96 66C96 69 100 73 95 74C90 75 70 75 65 74Z"/><path d="M40 74C26 71 35 59 37 53C38 47 46 38 48 37C51 36 50 50 52 48C54 46 57 23 61 22C64 21 70 44 73 41C76 39 77 8 80 7C83 7 87 36 90 38C93 40 96 20 99 21C102 23 103 45 106 47C108 49 114 32 117 33C119 34 122 47 123 53C123 60 134 70 120 73C107 77 54 78 40 74Z" stroke-width="2.2"/></g><g stroke="none" transform="translate(2.5 2.5)"><path style="fill:var(--cilantro,#426D2A)" d="M26 77C35 71 62 76 80 76C98 76 125 71 133 76C142 82 131 98 130 108C129 119 136 133 128 138C119 144 96 140 80 139C64 139 41 143 32 138C24 133 31 119 30 108C29 98 18 82 26 77Z"/><path style="fill:var(--deep,#24401A)" d="M96 70L132 26l16 10-26 36zM20 70h120v9H20z"/></g><path d="M96 70L132 26l16 10-26 36z" stroke-width="2.5"/><path d="M26 77C35 71 62 76 80 76C98 76 125 71 133 76C142 82 131 98 130 108C129 119 136 133 128 138C119 144 96 140 80 139C64 139 41 143 32 138C24 133 31 119 30 108C29 98 18 82 26 77Z" stroke-width="2.5"/><path d="M20 70h120v9H20z" stroke-width="2.5"/><path d="M50 84C50 92 51 124 51 132M110 84C110 92 109 124 109 132" stroke-width="2" opacity=".35"/><g stroke-width="2.2"><circle cx="46" cy="143" r="7" style="fill:var(--soy,#473034)"/><circle cx="114" cy="143" r="7" style="fill:var(--soy,#473034)"/></g><circle cx="62" cy="102" r="4.5" fill="currentColor" stroke="none"/><circle cx="98" cy="102" r="4.5" fill="currentColor" stroke="none"/><circle cx="63.5" cy="100.5" r="1.4" stroke="none" style="fill:var(--paper,#FFFFFF)"/><circle cx="99.5" cy="100.5" r="1.4" stroke="none" style="fill:var(--paper,#FFFFFF)"/><path d="M70 113C72 114 77 120 80 120C83 120 88 114 90 113" stroke-width="2.5"/><g stroke="none" opacity=".55" style="fill:var(--carrot,#F08A3C)"><ellipse cx="52" cy="112" rx="6" ry="3.5"/><ellipse cx="108" cy="112" rx="6" ry="3.5"/></g><path d="M132 104C134 103 141 102 144 100C147 98 148 92 149 90" stroke-width="3"/><path d="M161 76C162 77 162 78 161 79C161 80 159 82 158 83C157 84 155 86 153 87C151 88 148 89 147 89C145 90 143 90 141 90C140 90 139 89 139 88C138 87 138 86 139 85C139 84 141 82 142 81C143 80 145 78 147 77C149 76 152 75 153 75C155 74 157 74 159 74C160 74 161 75 161 76Z" stroke-width="2.2" style="fill:var(--crust,#E0A33A)"/><path d="M141 86C143 85 149 82 152 80C155 78 159 77 160 76" stroke-width="2" style="stroke:var(--cilantro,#426D2A)"/></svg>
+      <svg class="mascot" role="img" aria-label="a small, cheerful dumpster on fire, holding a banh mi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 154" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g class="sbm-flame"><path style="fill:var(--chili,#B1D129)" d="M40 74C26 71 35 59 37 53C38 47 46 38 48 37C51 36 50 50 52 48C54 46 57 23 61 22C64 21 70 44 73 41C76 39 77 8 80 7C83 7 87 36 90 38C93 40 96 20 99 21C102 23 103 45 106 47C108 49 114 32 117 33C119 34 122 47 123 53C123 60 134 70 120 73C107 77 54 78 40 74Z"/><path style="fill:var(--carrot,#CFE27A)" d="M53 74C43 72 49 63 50 59C51 55 56 49 58 48C60 48 60 58 62 56C63 55 64 39 66 39C69 38 72 54 75 52C77 51 78 30 80 29C82 29 85 48 87 50C89 51 92 38 94 39C95 40 96 54 98 55C99 56 103 46 104 47C106 48 108 56 109 60C109 65 116 72 107 74C98 76 62 76 53 74Z"/><path style="fill:var(--crust,#EEF6E3)" d="M65 74C59 73 63 68 63 66C64 63 67 60 68 60C69 59 69 65 70 64C70 63 71 55 72 54C74 54 76 63 77 62C78 61 79 49 80 49C81 49 83 59 84 60C85 61 87 54 88 54C89 55 89 63 90 63C91 64 93 58 94 59C95 59 96 64 96 66C96 69 100 73 95 74C90 75 70 75 65 74Z"/><path d="M40 74C26 71 35 59 37 53C38 47 46 38 48 37C51 36 50 50 52 48C54 46 57 23 61 22C64 21 70 44 73 41C76 39 77 8 80 7C83 7 87 36 90 38C93 40 96 20 99 21C102 23 103 45 106 47C108 49 114 32 117 33C119 34 122 47 123 53C123 60 134 70 120 73C107 77 54 78 40 74Z" stroke-width="2.2"/></g><g stroke="none" transform="translate(2.5 2.5)"><path style="fill:var(--cilantro,#3D7C1A)" d="M26 77C35 71 62 76 80 76C98 76 125 71 133 76C142 82 131 98 130 108C129 119 136 133 128 138C119 144 96 140 80 139C64 139 41 143 32 138C24 133 31 119 30 108C29 98 18 82 26 77Z"/><path style="fill:var(--deep,#2C5F14)" d="M96 70L132 26l16 10-26 36zM20 70h120v9H20z"/></g><path d="M96 70L132 26l16 10-26 36z" stroke-width="2.5"/><path d="M26 77C35 71 62 76 80 76C98 76 125 71 133 76C142 82 131 98 130 108C129 119 136 133 128 138C119 144 96 140 80 139C64 139 41 143 32 138C24 133 31 119 30 108C29 98 18 82 26 77Z" stroke-width="2.5"/><path d="M20 70h120v9H20z" stroke-width="2.5"/><path d="M50 84C50 92 51 124 51 132M110 84C110 92 109 124 109 132" stroke-width="2" opacity=".35"/><g stroke-width="2.2"><circle cx="46" cy="143" r="7" style="fill:var(--soy,#16181D)"/><circle cx="114" cy="143" r="7" style="fill:var(--soy,#16181D)"/></g><circle cx="62" cy="102" r="4.5" fill="currentColor" stroke="none"/><circle cx="98" cy="102" r="4.5" fill="currentColor" stroke="none"/><circle cx="63.5" cy="100.5" r="1.4" stroke="none" style="fill:var(--paper,#FFFFFF)"/><circle cx="99.5" cy="100.5" r="1.4" stroke="none" style="fill:var(--paper,#FFFFFF)"/><path d="M70 113C72 114 77 120 80 120C83 120 88 114 90 113" stroke-width="2.5"/><g stroke="none" opacity=".55" style="fill:var(--carrot,#CFE27A)"><ellipse cx="52" cy="112" rx="6" ry="3.5"/><ellipse cx="108" cy="112" rx="6" ry="3.5"/></g><path d="M132 104C134 103 141 102 144 100C147 98 148 92 149 90" stroke-width="3"/><path d="M161 76C162 77 162 78 161 79C161 80 159 82 158 83C157 84 155 86 153 87C151 88 148 89 147 89C145 90 143 90 141 90C140 90 139 89 139 88C138 87 138 86 139 85C139 84 141 82 142 81C143 80 145 78 147 77C149 76 152 75 153 75C155 74 157 74 159 74C160 74 161 75 161 76Z" stroke-width="2.2" style="fill:var(--crust,#EEF6E3)"/><path d="M141 86C143 85 149 82 152 80C155 78 159 77 160 76" stroke-width="2" style="stroke:var(--cilantro,#3D7C1A)"/></svg>
     </div>
     <p class="punch">we still make great food.<span>and now the website isn’t a lie either.</span></p>
   </div>
@@ -826,7 +860,10 @@ body { padding: 0; }
     <div>
       <h2 class="footer-h">elsewhere</h2>
       <ul class="footer-links">
-        <li><a href="https://www.instagram.com/simplybanhmi/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/simplybanhmi/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.yelp.com/biz/simply-banh-mi-arlington" target="_blank" rel="noopener">Yelp</a></li><li><a href="https://www.ordersimplybanhmidc.com/" target="_blank" rel="noopener">Order online</a></li>
+        <li><a href="https://www.instagram.com/simplybanhmi/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/simplybanhmi/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.yelp.com/biz/simply-banh-mi-arlington" target="_blank" rel="noopener">Yelp</a></li>
+        <li><a href="https://www.ordersimplybanhmidc.com/" target="_blank" rel="noopener">Order online</a></li>
       </ul>
     </div>
   </div>
@@ -841,6 +878,6 @@ body { padding: 0; }
   <a class="ab" href="https://www.google.com/maps/dir/?api=1&amp;destination=Simply+Banh+Mi%2C+801+N+Quincy+St%2C+Arlington%2C+VA+22203" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-pin"/></svg><span>map</span></a>
   <a class="btn btn-primary ab-order" href="https://www.ordersimplybanhmidc.com/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-bag"/></svg>order</a>
 </nav>
-<script type="application/json" id="sbm-data">{"hours":[{"d":1,"closed":true},{"d":2,"open":"11:00","close":"20:00","closed":false},{"d":3,"open":"11:00","close":"20:00","closed":false},{"d":4,"open":"11:00","close":"20:00","closed":false},{"d":5,"open":"11:00","close":"20:00","closed":false},{"d":6,"open":"11:00","close":"20:00","closed":false},{"d":0,"open":"11:00","close":"20:00","closed":false}],"notes":{"order":{"n":1,"title":"Online ordering link","text":"ordersimplybanhmidc.com is the owner’s Menufy account, but it is still set to the closed DC store (1624 Wisconsin Ave). Confirm orders are fulfilled at Ballston, or repoint the account before launch."},"prices":{"n":2,"title":"Prices","text":"Prices come from that Menufy page (DC-era). Confirm current Ballston in-store prices. Delivery apps charge about 22–44% more."},"phone":{"n":3,"title":"Phone number","text":"Using (202) 333-5726, the number on John’s own channels (old site, Instagram, Menufy) that forwards to his cell. Google’s unclaimed Ballston listing shows (703) 566-1407 instead. Recommend John claims the Google listing and picks one number."},"halal":{"n":4,"title":"Halal scope","text":"Chicken and beef are labeled halal on the menu, and there is a HALAL sign in the window. Pork is also served, so the site says “halal chicken & beef”, not “fully halal”. Confirm wording and any certification."},"photo":{"n":5,"title":"Stand-in photo","text":"Free stock photo standing in until we shoot Simply Banh Mi’s real food. Replace before launch."},"diet":{"n":6,"title":"Vegan / gluten-free badges","text":"Vegan badges come from item names (vegan pho, vegan broth); GF from the old site’s “gluten-free options” (rice noodles). Confirm sauces, broths and mayo before launch."},"protein":{"n":7,"title":"Protein list","text":"From Menufy. Delivery apps also show a lemongrass/lemon chicken that isn’t on this list. Confirm the current proteins."},"hours":{"n":8,"title":"Hours","text":"Tue–Sun 11–8 per ARLnow, Apple, Yelp and Zabihah. The old contact page and Menufy say 8:30. Confirm the closing time."},"ubereats":{"n":9,"title":"Uber Eats","text":"Uber Eats store link was found in search results only (the page blocks automated checks). Confirm it is live."},"reviews":{"n":10,"title":"Review excerpts","text":"Verbatim excerpts from Yelp (read via MapQuest’s Yelp feed). Double-check the wording on Yelp before launch."},"team":{"n":11,"title":"Team","text":"Bios are from the old About page (Mama Tran’s is facts only). Confirm Kenyon is still on the crew and is happy to be listed."},"parking":{"n":12,"title":"Parking","text":"Metered street parking near N Quincy & Wilson (ParkMobile); Google lists an accessible parking lot. No free lot confirmed."},"books":{"n":13,"title":"Cookbook prices","text":"The $30 / $40 signed-copy joke is from the old site. Confirm copies are still in stock at Ballston."},"decor":{"n":14,"title":"Dining room details","text":"The “vietnamese street food” sign, seat count, snack mini mart and honey butter chips are sourced (press + Yelp). The bamboo-forest mural and plants are our reading of customer photos only, not in the research notes: confirm with John or cut that phrase."}}}</script>
+<script type="application/json" id="sbm-data">{"hours":[{"d":1,"closed":true},{"d":2,"open":"11:00","close":"20:00","closed":false},{"d":3,"open":"11:00","close":"20:00","closed":false},{"d":4,"open":"11:00","close":"20:00","closed":false},{"d":5,"open":"11:00","close":"20:00","closed":false},{"d":6,"open":"11:00","close":"20:00","closed":false},{"d":0,"open":"11:00","close":"20:00","closed":false}],"notes":{"order":{"n":1,"title":"Online ordering link","text":"ordersimplybanhmidc.com is the owner’s Menufy account, but it is still set to the closed DC store (1624 Wisconsin Ave). Confirm orders are fulfilled at Ballston, or repoint the account before launch."},"prices":{"n":2,"title":"Prices","text":"Prices come from that Menufy page (DC-era). Confirm current Ballston in-store prices. Delivery apps charge about 22–44% more."},"phone":{"n":3,"title":"Phone number","text":"Using (202) 333-5726, the number on John’s own channels (old site, Instagram, Menufy) that forwards to his cell. Google’s unclaimed Ballston listing shows (703) 566-1407 instead. Recommend John claims the Google listing and picks one number."},"halal":{"n":4,"title":"Halal scope","text":"Chicken and beef are labeled halal on the menu, and there is a HALAL sign in the window. Pork is also served, so the site says “halal chicken & beef”, not “fully halal”. Confirm wording and any certification."},"photo":{"n":5,"title":"Stand-in photo","text":"Free stock photo standing in until we shoot Simply Banh Mi’s real food. Shot list for John: the bánh mì, each bowl style (rice, vermicelli, salad), spring rolls. Replace before launch."},"diet":{"n":6,"title":"Vegan / gluten-free badges","text":"Vegan badges come from item names (vegan pho, vegan broth); GF from the old site’s “gluten-free options” (rice noodles). Confirm sauces, broths and mayo before launch."},"protein":{"n":7,"title":"Protein list","text":"From Menufy. Delivery apps also show a lemongrass/lemon chicken that isn’t on this list. Confirm the current proteins."},"hours":{"n":8,"title":"Hours","text":"Tue–Sun 11–8 per ARLnow, Apple, Yelp and Zabihah. The old contact page and Menufy say 8:30. Confirm the closing time."},"ubereats":{"n":9,"title":"Uber Eats","text":"Uber Eats store link was found in search results only (the page blocks automated checks). Confirm it is live."},"reviews":{"n":10,"title":"Review excerpts","text":"Verbatim excerpts from Yelp (read via MapQuest’s Yelp feed). Double-check the wording on Yelp before launch."},"team":{"n":11,"title":"Team","text":"Bios are from the old About page (Mama Tran’s is facts only). Confirm Kenyon is still on the crew and is happy to be listed."},"parking":{"n":12,"title":"Parking","text":"Metered street parking near N Quincy & Wilson (ParkMobile); Google lists an accessible parking lot. No free lot confirmed."},"books":{"n":13,"title":"Cookbook prices","text":"The $30 / $40 signed-copy joke is from the old site. Confirm copies are still in stock at Ballston."},"decor":{"n":14,"title":"Dining room details","text":"The “vietnamese street food” sign, seat count, snack mini mart and honey butter chips are sourced (press + Yelp). The bamboo-forest mural and plants are our reading of customer photos only, not in the research notes: confirm with John or cut that phrase."}}}</script>
 </body>
 </html>
