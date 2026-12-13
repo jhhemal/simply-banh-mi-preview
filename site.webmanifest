@@ -3,8 +3,8 @@
   "short_name": "Banh Mi",
   "start_url": "/simply-banh-mi-preview/",
   "display": "browser",
-  "background_color": "#FBF1DC",
-  "theme_color": "#FBF1DC",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/simply-banh-mi-preview/icon-192.png",
