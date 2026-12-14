@@ -114,9 +114,9 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 .kicker { margin-bottom: 12px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .hero-h { font-size: var(--t-hero); font-weight: 800; line-height: 1.04; letter-spacing: -.045em; }
 .hl { display: block; }
-.hl-2 { color: var(--ink-3); font-weight: 700; }
-.strike { text-decoration: none; background: linear-gradient(var(--green), var(--green)) no-repeat 0 58% / 100% 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-@media (forced-colors: active) { .strike { text-decoration: line-through; } }
+.hl-2 { color: var(--green); }
+.hero-sub { margin-top: 12px; font-size: var(--t-lead); font-weight: 600; line-height: 1.4; color: var(--ink-2); }
+.hero-sub a { color: var(--green-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .hero-ctas .btn { flex: 1 1 140px; }
 .lede { margin-top: 20px; color: var(--ink-2); max-width: 34ch; }
@@ -127,7 +127,6 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
   .hero-photo img { animation: settle 1.4s var(--ease) both; }
   .hl { animation: rise 700ms var(--ease) both; }
   .hl-2 { animation-delay: 120ms; } .hl-3 { animation-delay: 240ms; }
-  .strike { background-size: 0% 4px; animation: draw 600ms var(--ease) 900ms forwards; }
 }
 @keyframes settle { from { transform: scale(1.08); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
@@ -476,5 +475,4 @@ a, button, summary, .chip { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; }
-  .strike { background-size: 100% 4px !important; }
 }
